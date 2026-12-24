@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arch Mag 3</title>
+<meta name="claude:search" content="Site de apresentação do Arch Mag 3, um sistema para o console portátil XF35H. Mostra os recursos, os atalhos num console interativo, medições de desempenho, o que já foi testado e a parte Sobre. Traz capturas reais do menu e um topo amarelo com um console branco.">
+<meta name="description" content="Arch Mag 3 é um sistema feito do zero para o console portátil XF35H, com base Debian 13 e menu próprio. Conheça os recursos, os atalhos e a situação do projeto.">
+<meta property="og:title" content="Arch Mag 3">
+<meta property="og:description" content="Um sistema feito do zero para o console portátil XF35H.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://amagnata.github.io/arch-mag/">
+<meta property="og:image" content="https://amagnata.github.io/arch-mag/img/capa.png">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Unbounded:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sun:light-dark(#ffcf24,#182c6b);--ink:light-dark(#0b1430,#fff);--bg:light-dark(#fff,#0b1430);
+--sea:light-dark(#2550cf,#1f46bd);--soft:light-dark(#e1eaff,#16234d);--line:light-dark(#0b143033,#ffffff33);
+--red:#d8331f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Onest,system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.1vw,52px)}h2{font-size:clamp(26px,3.2vw,40px)}h3{font-size:19px;line-height:1.25}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.band{padding:clamp(48px,7vw,96px) max(16px,calc(50vw - 620px),4vw)}
+.sun{background:var(--sun)}.sea{background:var(--sea);color:#fff}.soft{background:var(--soft)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding-bottom:clamp(20px,4vw,48px)}
+nav b,footer b{margin-right:auto;display:flex;align-items:center;min-height:44px}.lg{height:18px;width:auto;display:block}
+nav .d{display:none}:root[data-theme=dark] nav .d{display:block}:root[data-theme=dark] nav .l{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav .d{display:block}:root:not([data-theme=light]) nav .l{display:none}}
+.in{background:#0b1430;color:#fff}.in p{margin-top:14px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin-top:32px}
+.shots img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px #ffffff40}.shots figcaption{font-size:16px;opacity:1;margin-top:10px}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{padding-top:12px;padding-bottom:clamp(32px,5vw,64px)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.top>div{display:grid;gap:20px}.top p{font-size:19px}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:25px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.con{display:block;width:100%;height:auto;overflow:visible}
+figure{margin:0}figcaption,.note{font-size:14px;opacity:.85}
+.what{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:36px}
+.what div{grid-column:span 2;padding:26px;border-radius:22px;background:var(--soft);display:grid;gap:10px;align-content:start}
+.what .big{grid-column:span 3;padding:32px}.what .big h3{font-size:24px}
+.what .y{background:#ffcf24;color:#0b1430}.what .t{background:var(--sea);color:#fff}
+.play{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
+.keys{display:grid;gap:8px}
+.keys button{font:inherit;color:inherit;text-align:left;min-height:52px;padding:8px 16px;border:0;border-radius:14px;background:#ffffff1f;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.keys button:hover{background:#ffffff33}.keys [aria-pressed=true],.keys [aria-pressed=true]:hover{background:#ffcf24;color:#0b1430}
+.keys b{white-space:nowrap}.keys span{text-align:right}
+.sea :focus-visible{outline-color:#ffcf24}
+.lit{fill:#ff5a3c!important;stroke:#d8331f;stroke-width:4}.lit+text{fill:#0b1430}
+.bars{display:grid;gap:26px;margin:36px 0 20px}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:6px 28px;align-items:center}
+.bar{display:flex;align-items:center;gap:12px;font-weight:600;white-space:nowrap;margin:4px 0}
+.bar i{height:26px;border-radius:5px;background:var(--line);flex:none}.bar.now i{background:var(--red)}.bar.now{font-size:21px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+ul{margin:16px 0 0;padding:0;list-style:none}li{padding:13px 0;border-top:1px solid var(--line)}
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px)}
+.txt{display:grid;gap:18px;align-content:start}
+dl{margin:0;align-self:start}dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line)}dt{opacity:.85}dd{margin:0;font-weight:600}
+details{border-top:1px solid var(--line)}summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:1}details[open] summary::after{content:"−"}details p{padding-bottom:18px}
+footer{background:#0b1430;color:#fff}footer .foot{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+footer p a{display:inline}footer p{font-size:14px;margin-top:16px;opacity:.85;max-width:90ch}
+@media(max-width:860px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.top,.play,.about,.two{grid-template-columns:minmax(0,1fr)}.what div,.what .big{grid-column:span 3}}
+@media(max-width:560px){nav{gap:0 18px}nav b{flex-basis:100%}.shots{grid-template-columns:minmax(0,1fr)}.what div,.what .big{grid-column:1/-1;padding:24px}.row{grid-template-columns:minmax(0,1fr)}.bar i{max-width:70%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band sun hero">
+  <nav aria-label="Principal"><b><img class="lg l" src="img/logo-escuro.png" alt="Arch Mag 3" width="520" height="52"><img class="lg d" src="img/logo-claro.png" alt="Arch Mag 3" width="520" height="52"></b><a href="#recursos">Recursos</a><a href="#telas">Telas</a><a href="#atalhos">Atalhos</a><a href="#situacao">Situação</a><a href="#sobre">Sobre</a><a href="#baixar">Baixar</a></nav>
+  <div class="top">
+    <div>
+      <h1>Um sistema feito do zero para o XF35H</h1>
+      <p>O Arch Mag 3 reúne jogos, vídeos, músicas e até programas do Windows num menu próprio, controlado pelos botões do console.</p>
+      <p>Criado por <strong>magmaster</strong>, do canal <strong><a href="https://www.youtube.com/@magnatasn">Magnata SN</a></strong>.</p>
+      <div class="go"><a class="btn" href="#recursos">Conhecer o sistema</a><a class="btn alt" href="#sobre">Quem fez</a></div>
+    </div>
+    <figure id="art"></figure>
+  </div>
+</header>
+<main>
+<section class="band" id="recursos">
+  <h2>O que dá para fazer com ele</h2>
+  <div class="what">
+    <div class="big y"><h3>Jogar os clássicos</h3><p>São 131 núcleos de emulação, para sistemas como NES, Super Nintendo, Mega Drive, GBA, PlayStation e arcade. Você salva de onde parou, marca favoritos e troca de jogo sem voltar ao menu. No aparelho, só NES e Game Boy Color foram testados até agora.</p></div>
+    <div class="big t"><h3>Abrir jogos do PortMaster</h3><p>O PortMaster traz jogos adaptados para portáteis. Ele não vem junto: você baixa depois, e os jogos aparecem em Ports, dentro da aba Jogos.</p></div>
+    <div><h3>Ver vídeos e ouvir músicas</h3><p>Uma tela só para isso, com lista e controles. No console, vídeos em 480p e 720p tocaram a 30 quadros por segundo.</p></div>
+    <div><h3>Usar como computador</h3><p>A área de trabalho tem janelas, navegador, editor de texto e arquivos. Programas do Windows também abrem, mas ainda são lentos e podem levar mais de meio minuto.</p></div>
+    <div><h3>Atualizar sem medo</h3><p>A atualização vem pelo cartão, sem regravar tudo. Se algo der errado, “Desfazer a última” volta à versão anterior.</p></div>
+  </div>
+  <p style="margin-top:24px">O menu fala seis idiomas: português, inglês, espanhol, alemão, russo e chinês.</p>
+</section>
+
+<section class="band in" id="telas">
+  <h2>Veja o sistema por dentro</h2>
+  <p>Telas reais do menu, capturadas no emulador do computador. Já mostram a próxima versão, com B para abrir e A para voltar.</p>
+  <div class="shots">
+    <figure><img src="img/abertura.webp" alt="Tela de abertura azul com o nome Arch Mag" width="640" height="480"><figcaption>Abertura, enquanto o sistema liga</figcaption></figure>
+    <figure><img src="img/sistema.webp" alt="Aba Sistema com o item Área de trabalho selecionado" width="640" height="480"><figcaption>Aba Sistema, com a área de trabalho</figcaption></figure>
+    <figure><img src="img/configuracoes.webp" alt="Configurações com Rede, Som e tela, Controles, Jogos, Biblioteca e Aparência" width="640" height="480"><figcaption>Configurações, tudo num lugar só</figcaption></figure>
+    <figure><img src="img/central.webp" alt="Central com botões de Wi-Fi, Bluetooth, volume, brilho e desligar" width="640" height="480"><figcaption>Central, aberta com o START</figcaption></figure>
+    <figure><img src="img/videos.webp" alt="Lista de vídeos com dois arquivos" width="640" height="480"><figcaption>Vídeos do cartão</figcaption></figure>
+    <figure><img src="img/musicas.webp" alt="Lista de músicas com a faixa 1 tocando" width="640" height="480"><figcaption>Músicas, com ordem aleatória</figcaption></figure>
+  </div>
+</section>
+
+<section class="band sea" id="atalhos">
+  <h2>Segure SELECT e aperte mais um</h2>
+  <p style="margin-top:14px">O XF35H não tem tecla FN, então todos os atalhos usam o SELECT. Escolha um para ver os botões no console.</p>
+  <div class="play"><figure id="demo"></figure><div class="keys" id="keys"></div></div>
+</section>
+
+<section class="band" id="desempenho">
+  <h2>A versão 3.3.0 responde muito mais rápido</h2>
+  <div class="bars" id="bars"></div>
+  <p class="note">Tempos medidos no próprio XF35H, com cópias temporárias da 3.3.0. O tempo para ligar e a duração da bateria ainda não foram medidos nessa versão.</p>
+</section>
+
+<section class="band soft" id="situacao">
+  <h2>Em que pé está o projeto</h2>
+  <div class="two" style="margin-top:32px">
+    <div><h3>Já funciona no console</h3><ul>
+      <li>Wi-Fi, internet e som</li>
+      <li>Jogos de NES e Game Boy Color, testados com os gratuitos <a href="https://github.com/NovaSquirrel/NovaTheSquirrel">Nova the Squirrel</a> e <a href="https://github.com/AntonioND/ucity">uCity</a></li>
+      <li>Jogos em Ports</li>
+      <li>Reprodução de vídeos</li>
+      <li>Programas do Windows, com lentidão</li></ul></div>
+    <div><h3>Ainda em teste ou a caminho</h3><ul>
+      <li>Versão 3.3.1, com o analógico corrigido nos menus</li><li>Os outros sistemas emulados, que ainda não foram testados no aparelho</li>
+      <li>Tempo para ligar e consumo de bateria</li>
+      <li>Programas do Windows com janela mais rápidos</li>
+      <li>Menus com B para selecionar e A para voltar, como no PlayStation</li><li>Volume direto nos botões + e − do console</li><li>Atualização pela internet, direto do GitHub</li></ul></div>
+  </div>
+</section>
+
+<section class="band sun" id="sobre">
+  <div class="about">
+    <div class="txt">
+      <h2>Sobre o Arch Mag 3</h2>
+      <p>O Arch Mag 3 é um projeto pessoal de <strong>magmaster</strong>, que criou o sistema para o próprio XF35H. O menu, os ajustes e as telas foram pensados para este aparelho, em vez de adaptados de outro.</p>
+      <p>Apesar do nome, ele <strong>não é baseado no Arch Linux</strong>. A base é o Debian 13. Ele também não usa nada do Arch R: foi montado do zero.</p>
+      <p>O canal de magmaster no YouTube é o <strong>Magnata SN</strong>.</p>
+      <div class="go"><a class="btn" href="https://www.youtube.com/@magnatasn">Ver o canal no YouTube</a></div>
+    </div>
+    <dl>
+      <div><dt>Criação</dt><dd>magmaster</dd></div>
+      <div><dt>Canal</dt><dd><a href="https://www.youtube.com/@magnatasn">Magnata SN</a></dd></div>
+      <div><dt>Aparelho</dt><dd>XF35H, com chip Rockchip RK3326, 1 GB de memória e tela de 3,5 polegadas (640 × 480)</dd></div>
+      <div><dt>Base</dt><dd>Debian 13</dd></div>
+      <div><dt>Kernel</dt><dd>Linux 6.18.70</dd></div>
+      <div><dt>Menu</dt><dd>Próprio</dd></div>
+      <div><dt>Versão atual</dt><dd>3.3.0, em teste</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="baixar">
+  <div class="about">
+    <div class="txt"><h2>O download ainda não está aberto</h2>
+      <p>A versão 3.3.0 ainda está em teste. Quando o projeto for publicado, o link aparece aqui, com o passo a passo da instalação.</p></div>
+    <div>
+      <details open><summary>Ele funciona em outros consoles?</summary><p>Ele foi feito e testado só no XF35H. Não há versão para outros aparelhos.</p></details>
+      <details><summary>Gravar o sistema apaga o cartão?</summary><p>Sim. Gravar a imagem completa apaga tudo o que está no cartão, então copie antes seus jogos e saves. As atualizações pelo cartão não exigem regravar.</p></details>
+      <details><summary>Os jogos vêm junto?</summary><p>Não, a pasta de jogos vem vazia. Você coloca no cartão os jogos que tem direito de usar, ou os gratuitos liberados pelos autores. Alguns sistemas também pedem uma BIOS, que não vem junto.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band" style="padding-block:40px">
+  <div class="foot"><b><img class="lg" src="img/logo-claro.png" alt="Arch Mag 3" width="520" height="52"></b><a href="#recursos">Recursos</a><a href="#atalhos">Atalhos</a><a href="#sobre">Sobre</a><a href="#baixar">Baixar</a></div>
+  <p>Criado por magmaster, do canal <a href="https://www.youtube.com/@magnatasn">Magnata SN</a>. Projeto independente, sem ligação com o Arch Linux, o Debian, o Arch R, a Microsoft, a Sony ou o fabricante do XF35H. As marcas citadas pertencem aos seus donos.</p>
+</footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Desenho do console: as classes b-* permitem acender cada botão
+const face=(x,y,l)=>`<circle cx="${x}" cy="${y+4}" r="26" fill="#a99f8e"/><circle class="b-${l}" cx="${x}" cy="${y}" r="25" fill="#fffdf6"/><text x="${x}" y="${y+9}" font-size="24" fill="#5c5548">${l}</text>`;
+const stick=(x,y,l)=>`<circle cx="${x}" cy="${y}" r="84" fill="#d9a8ff" opacity=".35"/><circle cx="${x}" cy="${y}" r="70" fill="#c98bff"/><circle cx="${x}" cy="${y}" r="62" fill="#fbeaff"/><circle cx="${x}" cy="${y}" r="50" fill="#a99f8e"/><circle class="b-${l}" cx="${x}" cy="${y-4}" r="45" fill="#f1eadb"/><circle cx="${x}" cy="${y-4}" r="31" fill="#d8cfbd"/>`;
+const con=(n,scr,alt)=>`<svg class="con" viewBox="0 0 1000 560" role="img" aria-label="${alt}" font-family="Unbounded,sans-serif" font-weight="700" text-anchor="middle">
+<defs><linearGradient id="s${n}" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ddd3c0"/></linearGradient><clipPath id="c${n}"><rect x="10" y="38" width="980" height="484" rx="70"/></clipPath><clipPath id="d${n}"><rect x="258" y="93" width="484" height="363" rx="6"/></clipPath></defs>
+<rect x="22" y="66" width="980" height="484" rx="70" fill="#0b1430" opacity=".28"/>
+<g fill="#cfc4af"><rect class="b-L1" x="34" y="12" width="104" height="70" rx="26"/><rect x="146" y="14" width="68" height="60" rx="14"/><rect x="786" y="14" width="68" height="60" rx="14"/><rect class="b-R1" x="862" y="12" width="104" height="70" rx="26"/></g>
+<rect x="10" y="38" width="980" height="484" rx="70" fill="url(#s${n})"/>
+<path clip-path="url(#c${n})" d="M10 522V440c80 50 240 58 490 58s410-8 490-58v82z" fill="#b9ad97" opacity=".45"/>
+<rect x="13" y="41" width="974" height="478" rx="67" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>
+<rect x="236" y="72" width="528" height="408" rx="18" fill="#0b0d12"/><g clip-path="url(#d${n})">${scr}</g><path d="M258 93h200L300 456h-42z" fill="#fff" opacity=".06"/>
+<g fill="#efe7d7" stroke="#a99f8e" stroke-width="3"><rect x="155" y="87" width="50" height="17" rx="8"/><path d="M812 70h16v17h17v16h-17v17h-16v-17h-17V87h17z" stroke-linejoin="round"/></g>
+<g transform="translate(-15 5)"><path d="M108 131h48v43h43v48h-43v43h-48v-43H65v-48h43z" fill="#a99f8e"/><path class="b-up" d="M112 122h40q6 0 6 6v42h-52v-42q0-6 6-6z" fill="#fffdf6"/><path class="b-down" d="M106 212h52v42q0 6-6 6h-40q-6 0-6-6z" fill="#fffdf6"/><path class="b-left" d="M69 165h42v52H69q-6 0-6-6v-40q0-6 6-6z" fill="#fffdf6"/><path class="b-right" d="M153 165h42q6 0 6 6v40q0 6-6 6h-42z" fill="#fffdf6"/><path d="M106 165h52v52h-52z" fill="#fffdf6"/></g>
+${face(883,138,'X')}${face(883,254,'B')}${face(825,196,'Y')}${face(941,196,'A')}
+<circle cx="883" cy="196" r="4" fill="#7a5cff"/>
+${stick(123,398,'L3')}${stick(877,398,'R3')}
+<g font-size="12" fill="#5c5548"><g transform="rotate(38 190 306)"><rect class="b-select" x="164" y="296" width="52" height="21" rx="10" fill="#fffdf6" stroke="#a99f8e" stroke-width="3"/><text x="190" y="289">SELECT</text></g><g transform="rotate(-38 810 306)"><rect class="b-start" x="784" y="296" width="52" height="21" rx="10" fill="#fffdf6" stroke="#a99f8e" stroke-width="3"/><text x="810" y="289">START</text></g></g></svg>`;
+
+const hero='<image href="img/jogos.webp" x="258" y="93" width="484" height="363"/>';
+$('art').innerHTML=con('a',hero,'Ilustração do console XF35H branco com a aba Jogos do Arch Mag 3 na tela')+'<figcaption>Tela real do menu, num desenho do XF35H.</figcaption>';
+
+const K=[['START','start','Sair do jogo'],['R1','R1','Salvar de onde parou'],['L1','L1','Carregar o salvo'],['↑ ou ↓','up down','Mudar o volume'],['→ ou ←','right left','Mudar o brilho'],['A','A','Menu do emulador'],['L3','L3','Trocar de jogo']];
+$('demo').innerHTML=con('b','<rect x="258" y="93" width="484" height="363" fill="#0b1430"/><text id="t1" x="500" y="250" font-size="25" fill="#ffcf24"></text><text id="t2" x="500" y="308" font-size="26" fill="#fff"></text>','Console com os botões do atalho escolhido acesos');
+$('keys').innerHTML=K.map((k,i)=>`<button type="button" id="k${i}"><b>SELECT + ${k[0]}</b><span>${k[2]}</span></button>`).join('');
+const pick=i=>{
+  $('demo').querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'));
+  ['select',...K[i][1].split(' ')].forEach(b=>$('demo').querySelector('.b-'+b).classList.add('lit'));
+  $('t1').textContent='SELECT + '+K[i][0];$('t2').textContent=K[i][2];
+  K.forEach((_,j)=>$('k'+j).setAttribute('aria-pressed',j===i));
+};
+K.forEach((_,i)=>$('k'+i).addEventListener('click',()=>pick(i)));
+pick(0);
+
+const B=[['Montar a biblioteca de jogos',1.9,.55],['Ler um ajuste',1.4,.04]];
+const f=n=>String(n).replace('.',',')+' s';
+$('bars').innerHTML=B.map(([n,a,b])=>`<div class="row"><h3>${n}</h3><div><div class="bar"><i style="width:${a/1.9*72}%"></i>Antes, ${f(a)}</div><div class="bar now"><i style="width:${b/1.9*72}%"></i>Agora, ${f(b)}</div></div></div>`).join('');
+}
+</script>
+</body>
+</html>
