@@ -1,0 +1,21 @@
+{
+ "version": "3.3.7",
+ "date": "2026-12-25",
+ "file": "archmag-3.3.7.tar.gz",
+ "size": 8279999,
+ "sha256": "6c6432f2fd5371c0b7db40f02d7d6a4c2a68e2f8578bfb5a34ad76fb956e925f",
+ "notes": {
+  "pt": [
+   "Atualização do sistema pela internet",
+   "Sem ponteiro do mouse nos jogos",
+   "Menos travadas ao gravar no cartão",
+   "PortMaster e ports abrem"
+  ],
+  "en": [
+   "System updates over the internet",
+   "No mouse arrow in games",
+   "Fewer stalls while writing to the card",
+   "PortMaster and ports open"
+  ]
+ }
+}
