@@ -1,21 +1,19 @@
 {
- "version": "3.3.7",
+ "version": "3.3.8",
  "date": "2026-12-25",
- "file": "archmag-3.3.7.tar.gz",
- "size": 8279999,
- "sha256": "6c6432f2fd5371c0b7db40f02d7d6a4c2a68e2f8578bfb5a34ad76fb956e925f",
+ "file": "archmag-3.3.8.tar.gz",
+ "size": 8284010,
+ "sha256": "05cd16427aa80b1e579529ffb14be8ba230a1b0dd9adc2fc5d6c22545fb09429",
  "notes": {
   "pt": [
-   "Atualização do sistema pela internet",
-   "Sem ponteiro do mouse nos jogos",
-   "Menos travadas ao gravar no cartão",
-   "PortMaster e ports abrem"
+   "Botão de ligar apaga e acende a tela",
+   "O console não dorme mais sem voltar",
+   "Controle USB vale como o do console"
   ],
   "en": [
-   "System updates over the internet",
-   "No mouse arrow in games",
-   "Fewer stalls while writing to the card",
-   "PortMaster and ports open"
+   "Power button turns the screen off/on",
+   "No more sleeping without waking up",
+   "USB pad works as the console's own"
   ]
  }
 }
