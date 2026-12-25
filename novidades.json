@@ -1,19 +1,21 @@
 {
- "version": "3.3.8",
+ "version": "3.3.9",
  "date": "2026-12-25",
- "file": "archmag-3.3.8.tar.gz",
- "size": 8284010,
- "sha256": "05cd16427aa80b1e579529ffb14be8ba230a1b0dd9adc2fc5d6c22545fb09429",
+ "file": "archmag-3.3.9.tar.gz",
+ "size": 15314754,
+ "sha256": "74a2b96127c07b1feaf152c06b830d27bdc446a55dbefc656d35f3c2033c9a93",
  "notes": {
   "pt": [
-   "Botão de ligar apaga e acende a tela",
-   "O console não dorme mais sem voltar",
-   "Controle USB vale como o do console"
+   "10 músicas novas para o menu",
+   "Música ambiente: escolha ou aleatória",
+   "Volume só para a música",
+   "Botão de ligar apaga e acende a tela"
   ],
   "en": [
-   "Power button turns the screen off/on",
-   "No more sleeping without waking up",
-   "USB pad works as the console's own"
+   "10 new songs for the menu",
+   "Background music: pick or shuffle",
+   "Its own volume for the music",
+   "Power button turns the screen off/on"
   ]
  }
 }
