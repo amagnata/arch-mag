@@ -1,20 +1,20 @@
 {
- "version": "3.3.9",
+ "version": "3.3.10",
  "date": "2026-12-25",
- "file": "archmag-3.3.9.tar.gz",
- "size": 15314754,
- "sha256": "74a2b96127c07b1feaf152c06b830d27bdc446a55dbefc656d35f3c2033c9a93",
+ "file": "archmag-3.3.10.tar.gz",
+ "size": 17070590,
+ "sha256": "fa4d9e36ad459d4712f530cb30120353b0180d8fe22c874bddfcd6d9d2225ba6",
  "notes": {
   "pt": [
+   "25 papéis de parede novos",
    "10 músicas novas para o menu",
    "Música ambiente: escolha ou aleatória",
-   "Volume só para a música",
    "Botão de ligar apaga e acende a tela"
   ],
   "en": [
+   "25 new wallpapers",
    "10 new songs for the menu",
    "Background music: pick or shuffle",
-   "Its own volume for the music",
    "Power button turns the screen off/on"
   ]
  }
