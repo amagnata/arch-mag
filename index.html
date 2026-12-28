@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arch Mag 3</title>
@@ -15,10 +15,9 @@
 <meta property="og:url" content="https://amagnata.github.io/arch-mag/">
 <meta property="og:image" content="https://amagnata.github.io/arch-mag/img/capa.png">
 <link rel="icon" href="img/icone.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Unbounded:wght@700&display=swap">
 <style>
+@font-face{font-family:Onest;src:url(fontes/onest.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Unbounded;src:url(fontes/unbounded.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light dark;
 --sun:light-dark(#ffcf24,#182c6b);--ink:light-dark(#0b1430,#fff);--bg:light-dark(#fff,#0b1430);
 --sea:light-dark(#2550cf,#1f46bd);--soft:light-dark(#e1eaff,#16234d);--line:light-dark(#0b143033,#ffffff33);
@@ -184,6 +183,7 @@ footer p a{display:inline}footer p{font-size:14px;margin-top:16px;opacity:.85;ma
 <footer class="band" style="padding-block:40px">
   <div class="foot"><b><img class="lg" src="img/logo-claro.png" alt="Arch Mag 3" width="520" height="52"></b><a href="#recursos">Recursos</a><a href="#atalhos">Atalhos</a><a href="#sobre">Sobre</a><a href="#baixar">Baixar</a></div>
   <p>Criado por magmaster, do canal <a href="https://www.youtube.com/@magnatasn">Magnata SN</a>. Projeto independente, sem ligação com o Arch Linux, o Debian, o Arch R, a Microsoft, a Sony ou o fabricante do XF35H. As marcas citadas pertencem aos seus donos.</p>
+  <p>Privacidade: este site não pede dados, não cria cookies, não mede visitas e não carrega nada de outros sites. Ele fica no GitHub Pages, que registra o endereço IP de quem visita, por segurança (<a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">política do GitHub</a>).</p>
 </footer>
 <script src="app.js"></script>
 </body>
