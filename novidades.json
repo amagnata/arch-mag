@@ -1,17 +1,19 @@
 {
- "version": "3.3.11",
- "date": "2026-12-26",
- "file": "archmag-3.3.11.tar.gz",
- "size": 23681061,
- "sha256": "9f86831c10c54feac3b135996f10e822a96c68552d10bdeed4dbff3599515afe",
+ "version": "3.3.12",
+ "date": "2026-12-28",
+ "file": "archmag-3.3.12.tar.gz",
+ "size": 23819037,
+ "sha256": "3e75c4f238d3d14c58cc9c8e05b23fb8f6cdc597b03ce73f8583dd8b48ea5ffb",
  "notes": {
   "pt": [
-   "19 papéis de parede novos",
-   "10 músicas novas para o menu"
+   "Termos de uso em Configurações",
+   "YTC na aba Sistema",
+   "6 papéis de parede novos ou ajustados"
   ],
   "en": [
-   "19 new wallpapers",
-   "10 new songs for the menu"
+   "Terms of use in Settings",
+   "YTC in the System tab",
+   "6 new or adjusted wallpapers"
   ]
  }
 }
