@@ -1,19 +1,17 @@
 {
- "version": "3.3.12",
+ "version": "3.3.13",
  "date": "2026-12-28",
- "file": "archmag-3.3.12.tar.gz",
- "size": 23819037,
- "sha256": "3e75c4f238d3d14c58cc9c8e05b23fb8f6cdc597b03ce73f8583dd8b48ea5ffb",
+ "file": "archmag-3.3.13.tar.gz",
+ "size": 23835582,
+ "sha256": "ff7820d0f89b9c488fa9a5546836513ba00b88440931d94617bdaaf5ae5fe919",
  "notes": {
   "pt": [
-   "Termos de uso em Configurações",
-   "YTC na aba Sistema",
-   "6 papéis de parede novos ou ajustados"
+   "Diário de jogo na aba Sistema",
+   "Save gravado durante o jogo"
   ],
   "en": [
-   "Terms of use in Settings",
-   "YTC in the System tab",
-   "6 new or adjusted wallpapers"
+   "Play diary in the System tab",
+   "Saves written while playing"
   ]
  }
 }
