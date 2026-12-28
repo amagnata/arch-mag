@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arch Mag 3</title>
@@ -70,19 +70,20 @@ ul{margin:16px 0 0;padding:0;list-style:none}li{padding:13px 0;border-top:1px so
 .about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px)}
 .txt{display:grid;gap:18px;align-content:start}
 dl{margin:0;align-self:start}dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line)}dt{opacity:.85}dd{margin:0;font-weight:600}
+.news{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:32px}.news h3{font-size:24px}.news .when{margin-top:6px;font-size:14px;opacity:.85}.news li{border-color:#ffffff40}
 .warn{background:#ffcf24;color:#0b1430;padding:18px 20px;border-radius:14px}ol{margin:0;padding-left:1.4em;display:grid;gap:10px}code{overflow-wrap:anywhere;font-size:14px}
 details{border-top:1px solid var(--line)}summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:1}details[open] summary::after{content:"−"}details p{padding-bottom:18px}
 footer{background:#0b1430;color:#fff}footer .foot{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
 footer p a{display:inline}footer p{font-size:14px;margin-top:16px;opacity:.85;max-width:90ch}
-@media(max-width:860px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.top,.play,.about,.two{grid-template-columns:minmax(0,1fr)}.what div,.what .big{grid-column:span 3}}
-@media(max-width:560px){nav{gap:0 18px}nav b{flex-basis:100%}.shots{grid-template-columns:minmax(0,1fr)}.what div,.what .big{grid-column:1/-1;padding:24px}.row{grid-template-columns:minmax(0,1fr)}.bar i{max-width:70%}}
+@media(max-width:860px){.news{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.top,.play,.about,.two{grid-template-columns:minmax(0,1fr)}.what div,.what .big{grid-column:span 3}}
+@media(max-width:560px){.news{grid-template-columns:minmax(0,1fr)}nav{gap:0 18px}nav b{flex-basis:100%}.shots{grid-template-columns:minmax(0,1fr)}.what div,.what .big{grid-column:1/-1;padding:24px}.row{grid-template-columns:minmax(0,1fr)}.bar i{max-width:70%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="band sun hero">
-  <nav aria-label="Principal"><b><img class="lg l" src="img/logo-escuro.png" alt="Arch Mag 3" width="520" height="52"><img class="lg d" src="img/logo-claro.png" alt="Arch Mag 3" width="520" height="52"></b><a href="#recursos">Recursos</a><a href="#telas">Telas</a><a href="#atalhos">Atalhos</a><a href="#situacao">Situação</a><a href="#sobre">Sobre</a><a href="#baixar">Baixar</a></nav>
+  <nav aria-label="Principal"><b><img class="lg l" src="img/logo-escuro.png" alt="Arch Mag 3" width="520" height="52"><img class="lg d" src="img/logo-claro.png" alt="Arch Mag 3" width="520" height="52"></b><a href="#recursos">Recursos</a><a href="#telas">Telas</a><a href="#atalhos">Atalhos</a><a href="#situacao">Situação</a><a href="#sobre">Sobre</a><a href="#novidades">Novidades</a><a href="#baixar">Baixar</a></nav>
   <div class="top">
     <div>
       <h1>Um sistema feito do zero para o XF35H</h1>
@@ -167,21 +168,32 @@ footer p a{display:inline}footer p{font-size:14px;margin-top:16px;opacity:.85;ma
       <div><dt>Base</dt><dd>Debian 13</dd></div>
       <div><dt>Kernel</dt><dd>Linux 6.18.70</dd></div>
       <div><dt>Menu</dt><dd>Próprio</dd></div>
-      <div><dt>Versão atual</dt><dd>3.3.14, versão de teste</dd></div>
+      <div><dt>Versão atual</dt><dd><span id="ver">3.3.14</span>, versão de teste</dd></div>
     </dl>
+  </div>
+</section>
+
+<section class="band in" id="novidades">
+  <h2>O que mudou nas últimas versões</h2>
+  <p>Já usa o Arch Mag? No console, abra Configurações, Sistema, Atualizar o Arch Mag.</p>
+  <div class="news" id="news">
+    <article><h3>3.3.14</h3><p class="when">28/12/2026</p><ul><li>Sortear jogo na aba Sistema</li></ul></article>
+    <article><h3>3.3.13</h3><p class="when">28/12/2026</p><ul><li>Diário de jogo na aba Sistema</li><li>Save gravado durante o jogo</li></ul></article>
+    <article><h3>3.3.12</h3><p class="when">28/12/2026</p><ul><li>Termos de uso em Configurações</li><li>YTC na aba Sistema</li><li>6 papéis de parede novos ou ajustados</li></ul></article>
+    <article><h3>3.3.11</h3><p class="when">26/12/2026</p><ul><li>19 papéis de parede novos</li><li>10 músicas novas para o menu</li></ul></article>
   </div>
 </section>
 
 <section class="band" id="baixar">
   <div class="about">
-    <div class="txt"><h2>Baixe a versão de teste 3.3.14</h2>
+    <div class="txt"><h2>Baixe a versão de teste <span id="iv">3.3.14</span></h2>
       <p class="warn"><strong>É uma versão de teste, só para o XF35H.</strong> Esta imagem ainda não foi iniciada num XF35H de verdade, só num console simulado no computador. Ela pode não ligar, travar ou perder arquivos. Gravar apaga tudo o que está no cartão: use outro cartão e guarde o original.</p>
-      <div class="go"><a class="btn" href="https://github.com/amagnata/arch-mag/releases/download/3.3.14-teste/ArchMag3.3.14-TESTE-XF35H-20261228.img.gz">Baixar a 3.3.14 (1,85 GB)</a></div>
+      <div class="go"><a class="btn" id="dl" href="https://github.com/amagnata/arch-mag/releases/download/3.3.14-teste/ArchMag3.3.14-TESTE-XF35H-20261228.img.gz">Baixar a 3.3.14 (1,85 GB)</a></div>
       <h3>Como instalar</h3>
       <ol><li>Separe um cartão microSD de 16 GB ou mais. Tudo o que estiver nele será apagado.</li><li>Baixe o arquivo pelo botão acima, num computador. Não precisa descompactar.</li><li>Abra o balenaEtcher ou o Rufus, escolha o arquivo e o cartão, e grave.</li><li>Com o console desligado, coloque o cartão no lugar do cartão do sistema que veio nele e ligue.</li><li>Espere o menu aparecer. No primeiro início, o sistema ainda prepara o espaço dos seus arquivos. Depois, desligue pelo menu.</li><li>No computador, copie seus jogos e BIOS para as pastas de ARCHMAG, no cartão.</li></ol>
       <p>Para voltar ao que era, desligue o console e coloque de novo o cartão original.</p>
-      <p class="note">Para conferir se o arquivo chegou inteiro, compare o SHA-256: <code>17bb798f01615f83d076966aacd42092766b8c3af3bd0f9d721d7647eaba3226</code></p>
-      <p>Ao usar, você aceita os <a href="termos.html">termos de uso</a>. Veja também os <a href="https://github.com/amagnata/arch-mag/releases/tag/3.3.14-teste">créditos e licenças</a> e o <a href="https://github.com/amagnata/arch-mag/releases/download/3.3.14-teste/ArchMag3.3.14-codigo-fonte.tar">código-fonte das partes livres</a> (364 MB). Achou um problema? <a href="https://github.com/amagnata/arch-mag/issues">Conte no GitHub</a>. O sistema é gratuito e não pode ser vendido, nem gravado num console à venda.</p></div>
+      <p class="note">Para conferir se o arquivo chegou inteiro, compare o SHA-256: <code id="sha">17bb798f01615f83d076966aacd42092766b8c3af3bd0f9d721d7647eaba3226</code></p>
+      <p>Ao usar, você aceita os <a href="termos.html">termos de uso</a>. Veja também os <a id="cred" href="https://github.com/amagnata/arch-mag/releases/tag/3.3.14-teste">créditos e licenças</a> e o <a id="src" href="https://github.com/amagnata/arch-mag/releases/download/3.3.14-teste/ArchMag3.3.14-codigo-fonte.tar">código-fonte das partes livres</a> (<span id="srcs">364 MB</span>). Achou um problema? <a href="https://github.com/amagnata/arch-mag/issues">Conte no GitHub</a>. O sistema é gratuito e não pode ser vendido, nem gravado num console à venda.</p></div>
     <div>
       <details open><summary>Ele funciona em outros consoles?</summary><p>Não. Ele foi feito só para o XF35H, e não há versão para outros aparelhos.</p></details>
       <details><summary>Gravar o sistema apaga o cartão?</summary><p>Sim. Gravar a imagem completa apaga tudo o que está no cartão, então copie antes seus jogos e saves. Depois de instalado, as atualizações não exigem regravar: elas vêm pela internet, em Configurações, Sistema, Atualizar o Arch Mag.</p></details>

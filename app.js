@@ -37,3 +37,42 @@ const B=[['Montar a biblioteca de jogos',1.9,.55],['Ler um ajuste',1.4,.04]];
 const f=n=>String(n).replace('.',',')+' s';
 $('bars').innerHTML=B.map(([n,a,b])=>`<div class="row"><h3>${n}</h3><div><div class="bar"><i style="width:${a/1.9*72}%"></i>Antes, ${f(a)}</div><div class="bar now"><i style="width:${b/1.9*72}%"></i>Agora, ${f(b)}</div></div></div>`).join('');
 }
+
+// Versões novas: o site lê o que o console também lê no GitHub. Se falhar, fica o texto que já está na página.
+{
+const $=i=>document.getElementById(i),REPO='amagnata/arch-mag';
+const get=u=>fetch(u).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const num=v=>/^\d+(\.\d+){1,3}$/.test(v)?v.split('.').map(Number):null;
+const cmp=(a,b)=>{const x=num(a),y=num(b);for(let i=0;i<4;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const size=b=>b>=1e9?(b/1e9).toFixed(2).replace('.',',')+' GB':Math.round(b/1e6)+' MB';
+const card=n=>{
+  const a=el('article'),u=el('ul');
+  a.append(el('h3',n.version),el('p',n.date.split('-').reverse().join('/'),'when'),u);
+  (n.notes?.pt||[]).slice(0,6).forEach(x=>u.append(el('li',String(x))));
+  return a;
+};
+const news=async()=>{
+  const c=await get(`https://api.github.com/repos/${REPO}/commits?sha=atualizacao&path=novidades.json&per_page=8`);
+  const all=await Promise.all(c.map(x=>get(`https://raw.githubusercontent.com/${REPO}/${x.sha}/novidades.json`).catch(()=>null)));
+  const seen={},ok=all.filter(n=>n&&num(n.version)&&/^\d{4}-\d\d-\d\d$/.test(n.date)&&!seen[n.version]&&(seen[n.version]=1)).sort((a,b)=>cmp(b.version,a.version)).slice(0,4);
+  if(!ok.length||cmp(ok[0].version,$('ver').textContent)<0)return;
+  $('news').replaceChildren(...ok.map(card));
+  $('ver').textContent=ok[0].version;
+};
+const image=async()=>{
+  const base=`https://github.com/${REPO}/releases/`;
+  for(const r of await get(`https://api.github.com/repos/${REPO}/releases?per_page=10`)){
+    const img=r.assets.find(a=>/^ArchMag[\d.]+-.*XF35H.*\.img\.gz$/.test(a.name)),src=r.assets.find(a=>/codigo-fonte\.tar/.test(a.name));
+    const v=img?.name.match(/^ArchMag([\d.]+)-/)[1],sha=img?.digest?.match(/^sha256:([0-9a-f]{64})$/)?.[1];
+    // só troca o botão se a imagem, o código-fonte e o código de conferência estiverem completos
+    if(r.draft||!img||!src||!sha||!num(v)||![img,src].every(a=>a.state==='uploaded'&&a.browser_download_url.startsWith(base+'download/')))continue;
+    if(cmp(v,$('iv').textContent)<=0)return;
+    $('iv').textContent=v;$('dl').href=img.browser_download_url;$('dl').textContent=`Baixar a ${v} (${size(img.size)})`;
+    $('sha').textContent=sha;$('src').href=src.browser_download_url;$('srcs').textContent=size(src.size);
+    if(r.html_url.startsWith(base))$('cred').href=r.html_url;
+    return;
+  }
+};
+news().catch(()=>{});image().catch(()=>{});
+}
