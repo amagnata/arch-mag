@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Termos de uso do Arch Mag 3</title>
+<meta name="description" content="Termos de uso do Arch Mag 3, com o que o sistema faz com as suas informações.">
+<meta property="og:title" content="Termos de uso do Arch Mag 3">
+<meta property="og:description" content="Um sistema feito do zero para o console portátil XF35H.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://amagnata.github.io/arch-mag/termos.html">
+<meta property="og:image" content="https://amagnata.github.io/arch-mag/img/capa.png">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Unbounded:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sun:light-dark(#ffcf24,#182c6b);--ink:light-dark(#0b1430,#fff);--bg:light-dark(#fff,#0b1430);
+--sea:light-dark(#2550cf,#1f46bd);--soft:light-dark(#e1eaff,#16234d);--line:light-dark(#0b143033,#ffffff33);
+--red:#d8331f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Onest,system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.1vw,52px)}h2{font-size:clamp(26px,3.2vw,40px)}h3{font-size:19px;line-height:1.25}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.band{padding:clamp(48px,7vw,96px) max(16px,calc(50vw - 620px),4vw)}
+.sun{background:var(--sun)}.sea{background:var(--sea);color:#fff}.soft{background:var(--soft)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding-bottom:clamp(20px,4vw,48px)}
+nav b,footer b{margin-right:auto;display:flex;align-items:center;min-height:44px}.lg{height:18px;width:auto;display:block}
+nav .d{display:none}:root[data-theme=dark] nav .d{display:block}:root[data-theme=dark] nav .l{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav .d{display:block}:root:not([data-theme=light]) nav .l{display:none}}
+.in{background:#0b1430;color:#fff}.in p{margin-top:14px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin-top:32px}
+.shots img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px #ffffff40}.shots figcaption{font-size:16px;opacity:1;margin-top:10px}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{padding-top:12px;padding-bottom:clamp(32px,5vw,64px)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.top>div{display:grid;gap:20px}.top p{font-size:19px}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:25px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.con{display:block;width:100%;height:auto;overflow:visible}
+figure{margin:0}figcaption,.note{font-size:14px;opacity:.85}
+.what{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:36px}
+.what div{grid-column:span 2;padding:26px;border-radius:22px;background:var(--soft);display:grid;gap:10px;align-content:start}
+.what .big{grid-column:span 3;padding:32px}.what .big h3{font-size:24px}
+.what .y{background:#ffcf24;color:#0b1430}.what .t{background:var(--sea);color:#fff}
+.play{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
+.keys{display:grid;gap:8px}
+.keys button{font:inherit;color:inherit;text-align:left;min-height:52px;padding:8px 16px;border:0;border-radius:14px;background:#ffffff1f;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.keys button:hover{background:#ffffff33}.keys [aria-pressed=true],.keys [aria-pressed=true]:hover{background:#ffcf24;color:#0b1430}
+.keys b{white-space:nowrap}.keys span{text-align:right}
+.sea :focus-visible{outline-color:#ffcf24}
+.lit{fill:#ff5a3c!important;stroke:#d8331f;stroke-width:4}.lit+text{fill:#0b1430}
+.bars{display:grid;gap:26px;margin:36px 0 20px}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:6px 28px;align-items:center}
+.bar{display:flex;align-items:center;gap:12px;font-weight:600;white-space:nowrap;margin:4px 0}
+.bar i{height:26px;border-radius:5px;background:var(--line);flex:none}.bar.now i{background:var(--red)}.bar.now{font-size:21px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+ul{margin:16px 0 0;padding:0;list-style:none}li{padding:13px 0;border-top:1px solid var(--line)}
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px)}
+.txt{display:grid;gap:18px;align-content:start}
+dl{margin:0;align-self:start}dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line)}dt{opacity:.85}dd{margin:0;font-weight:600}
+.warn{background:#ffcf24;color:#0b1430;padding:18px 20px;border-radius:14px}ol{margin:0;padding-left:1.4em;display:grid;gap:10px}code{overflow-wrap:anywhere;font-size:14px}
+details{border-top:1px solid var(--line)}summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:1}details[open] summary::after{content:"−"}details p{padding-bottom:18px}
+footer{background:#0b1430;color:#fff}footer .foot{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+footer p a{display:inline}footer p{font-size:14px;margin-top:16px;opacity:.85;max-width:90ch}
+@media(max-width:860px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.top,.play,.about,.two{grid-template-columns:minmax(0,1fr)}.what div,.what .big{grid-column:span 3}}
+@media(max-width:560px){nav{gap:0 18px}nav b{flex-basis:100%}.shots{grid-template-columns:minmax(0,1fr)}.what div,.what .big{grid-column:1/-1;padding:24px}.row{grid-template-columns:minmax(0,1fr)}.bar i{max-width:70%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.doc{display:grid;gap:14px}.doc h2{font-size:22px;margin-top:22px}.doc a{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header class="band sun" style="padding-block:20px 40px">
+  <nav aria-label="Principal"><b><img class="lg l" src="img/logo-escuro.png" alt="Arch Mag 3" width="520" height="52"><img class="lg d" src="img/logo-claro.png" alt="Arch Mag 3" width="520" height="52"></b><a href="./">Voltar ao site</a></nav>
+  <h1>Termos de uso</h1>
+</header>
+<main class="band doc">
+<p>Este texto explica como o Arch Mag 3 funciona, o que ele faz com as suas informações e as regras de uso. Ao usar o sistema, você concorda com estes termos. Versão de 28 de dezembro de 2026.</p>
+<h2>1. O que é o Arch Mag</h2>
+<p>Um sistema gratuito para o console XF35H, feito como projeto independente. Responsável: Magnata SN. Contato: <a href="https://github.com/amagnata/arch-mag/issues">github.com/amagnata/arch-mag/issues</a>.</p>
+<h2>2. Jogos, ROMs e BIOS</h2>
+<p>O sistema não traz jogos comerciais nem BIOS. Use só arquivos que você tem direito de usar.</p>
+<p>Copiar ou compartilhar jogos sem autorização pode violar a Lei de Direitos Autorais (Lei 9.610 de 1998). Quem coloca os arquivos no console responde por eles.</p>
+<h2>3. Venda proibida</h2>
+<p>Não venda o sistema, nem cartões ou consoles com ele gravado. Vários emuladores incluídos proíbem o uso comercial.</p>
+<h2>4. Sem garantia</h2>
+<p>O sistema vem como está. Ele pode ter defeitos, perder dados ou parar de funcionar. Faça cópia dos seus saves e arquivos.</p>
+<p>Gravar a imagem apaga o cartão inteiro. Trocar o sistema do console pode afetar a garantia do fabricante.</p>
+<p>Na medida em que a lei permite, quem criou o Arch Mag não responde por perda de dados ou danos causados pelo uso. Nada aqui tira direitos que a lei garante a você.</p>
+<h2>5. Suas informações e a LGPD</h2>
+<p>Quem criou o Arch Mag não recebe os seus dados. Ajustes, histórico de jogo e de vídeos do YTC, saves, senhas e contas ficam no cartão, sem criptografia: quem pegar o cartão pode ler.</p>
+<p>Sozinho, o console só acerta o relógio e baixa do GitHub as capas dos jogos novos, o que pode mostrar ao GitHub quais jogos você tem. Para desligar as capas: Configurações &gt; Biblioteca &gt; Buscar sozinho.</p>
+<p>YouTube (no YTC ou no navegador), RetroAchievements, jogo pela internet, nuvem e VPN recebem dados quando você usa, veem o seu endereço IP e seguem regras próprias.</p>
+<p>A LGPD (Lei 13.709 de 2018) garante o direito de acessar, corrigir e apagar os seus dados. No console, use Configurações &gt; Sistema &gt; Restaurar os ajustes; Wi-Fi, nuvem, VPN, YTC e navegador se apagam na tela de cada um. Antes de passar o console adiante, formate o cartão.</p>
+<h2>6. Crianças e adolescentes</h2>
+<p>O sistema não confere a idade de quem usa e não tem controle dos pais. O navegador, o YTC e o YouTube não têm filtro, e o jogo pela internet pode pôr a pessoa em contato com desconhecidos.</p>
+<p>Crianças e adolescentes devem usar o console com a orientação de um responsável.</p>
+<h2>7. Programas de terceiros</h2>
+<p>O sistema usa Debian, Linux, RetroArch e muitos outros programas. Cada um pertence aos seus autores e segue a própria licença. Estes termos não limitam os direitos que essas licenças dão a você.</p>
+<p>Você tem direito ao código-fonte das partes em GPL e LGPL. Para pedir, use o contato do item 1.</p>
+<p>YouTube, YTC, RetroAchievements, PortMaster e outros têm termos próprios e podem mudar ou parar de funcionar sem aviso.</p>
+<h2>8. Marcas</h2>
+<p>O Arch Mag não tem ligação com o fabricante do XF35H, Arch Linux, Debian, Nintendo, Sony, Sega, Microsoft, Google ou outras empresas citadas. Nomes e marcas pertencem aos seus donos.</p>
+<h2>9. Mudanças</h2>
+<p>Estes termos podem mudar numa atualização do sistema. A versão nova aparece nesta mesma tela.</p>
+</main>
+</body>
+</html>

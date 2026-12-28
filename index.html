@@ -70,6 +70,7 @@ ul{margin:16px 0 0;padding:0;list-style:none}li{padding:13px 0;border-top:1px so
 .about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px)}
 .txt{display:grid;gap:18px;align-content:start}
 dl{margin:0;align-self:start}dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line)}dt{opacity:.85}dd{margin:0;font-weight:600}
+.warn{background:#ffcf24;color:#0b1430;padding:18px 20px;border-radius:14px}ol{margin:0;padding-left:1.4em;display:grid;gap:10px}code{overflow-wrap:anywhere;font-size:14px}
 details{border-top:1px solid var(--line)}summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:1}details[open] summary::after{content:"−"}details p{padding-bottom:18px}
 footer{background:#0b1430;color:#fff}footer .foot{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
@@ -100,7 +101,7 @@ footer p a{display:inline}footer p{font-size:14px;margin-top:16px;opacity:.85;ma
     <div class="big t"><h3>Abrir jogos do PortMaster</h3><p>O PortMaster traz jogos adaptados para portáteis. Ele não vem junto: você baixa depois, e os jogos aparecem em Ports, dentro da aba Jogos.</p></div>
     <div><h3>Ver vídeos e ouvir músicas</h3><p>Uma tela só para isso, com lista e controles. No console, vídeos em 480p e 720p tocaram a 30 quadros por segundo.</p></div>
     <div><h3>Usar como computador</h3><p>A área de trabalho tem janelas, navegador, editor de texto e arquivos. Programas do Windows também abrem, mas ainda são lentos e podem levar mais de meio minuto.</p></div>
-    <div><h3>Atualizar sem medo</h3><p>A atualização vem pelo cartão, sem regravar tudo. Se algo der errado, “Desfazer a última” volta à versão anterior.</p></div>
+    <div><h3>Atualizar sem medo</h3><p>A atualização vem pela internet ou pelo cartão, sem regravar tudo. Se algo der errado, “Desfazer a última” volta à versão anterior.</p></div>
   </div>
   <p style="margin-top:24px">O menu fala seis idiomas: português, inglês, espanhol, alemão, russo e chinês.</p>
 </section>
@@ -140,12 +141,13 @@ footer p a{display:inline}footer p{font-size:14px;margin-top:16px;opacity:.85;ma
       <li>Volume nos botões + e − do console</li>
       <li>Menus pelo analógico, com B para selecionar e A para voltar, como no PlayStation</li>
       <li>Reprodução de vídeos</li>
+      <li>Atualização pela internet, direto do GitHub</li>
       <li>Programas do Windows, com lentidão</li></ul></div>
     <div><h3>Ainda em teste ou a caminho</h3><ul>
       <li>Os outros sistemas emulados, que ainda não foram testados no aparelho</li>
       <li>Tempo para ligar e consumo de bateria</li>
       <li>Programas do Windows com janela mais rápidos</li>
-      <li>Atualização pela internet, direto do GitHub</li></ul></div>
+      </ul></div>
   </div>
 </section>
 
@@ -165,25 +167,31 @@ footer p a{display:inline}footer p{font-size:14px;margin-top:16px;opacity:.85;ma
       <div><dt>Base</dt><dd>Debian 13</dd></div>
       <div><dt>Kernel</dt><dd>Linux 6.18.70</dd></div>
       <div><dt>Menu</dt><dd>Próprio</dd></div>
-      <div><dt>Versão atual</dt><dd>3.3.2, em teste</dd></div>
+      <div><dt>Versão atual</dt><dd>3.3.14, versão de teste</dd></div>
     </dl>
   </div>
 </section>
 
 <section class="band" id="baixar">
   <div class="about">
-    <div class="txt"><h2>O download ainda não está aberto</h2>
-      <p>A versão 3.3.2 ainda está em teste. Quando o projeto for publicado, o link aparece aqui, com o passo a passo da instalação.</p></div>
+    <div class="txt"><h2>Baixe a versão de teste 3.3.14</h2>
+      <p class="warn"><strong>É uma versão de teste, só para o XF35H.</strong> Esta imagem ainda não foi iniciada num XF35H de verdade, só num console simulado no computador. Ela pode não ligar, travar ou perder arquivos. Gravar apaga tudo o que está no cartão: use outro cartão e guarde o original.</p>
+      <div class="go"><a class="btn" href="https://github.com/amagnata/arch-mag/releases/download/3.3.14-teste/ArchMag3.3.14-TESTE-XF35H-20261228.img.gz">Baixar a 3.3.14 (1,85 GB)</a></div>
+      <h3>Como instalar</h3>
+      <ol><li>Separe um cartão microSD de 16 GB ou mais. Tudo o que estiver nele será apagado.</li><li>Baixe o arquivo pelo botão acima, num computador. Não precisa descompactar.</li><li>Abra o balenaEtcher ou o Rufus, escolha o arquivo e o cartão, e grave.</li><li>Com o console desligado, coloque o cartão no lugar do cartão do sistema que veio nele e ligue.</li><li>Espere o menu aparecer. No primeiro início, o sistema ainda prepara o espaço dos seus arquivos. Depois, desligue pelo menu.</li><li>No computador, copie seus jogos e BIOS para as pastas de ARCHMAG, no cartão.</li></ol>
+      <p>Para voltar ao que era, desligue o console e coloque de novo o cartão original.</p>
+      <p class="note">Para conferir se o arquivo chegou inteiro, compare o SHA-256: <code>17bb798f01615f83d076966aacd42092766b8c3af3bd0f9d721d7647eaba3226</code></p>
+      <p>Ao usar, você aceita os <a href="termos.html">termos de uso</a>. Veja também os <a href="https://github.com/amagnata/arch-mag/releases/tag/3.3.14-teste">créditos e licenças</a> e o <a href="https://github.com/amagnata/arch-mag/releases/download/3.3.14-teste/ArchMag3.3.14-codigo-fonte.tar">código-fonte das partes livres</a> (364 MB). Achou um problema? <a href="https://github.com/amagnata/arch-mag/issues">Conte no GitHub</a>. O sistema é gratuito e não pode ser vendido, nem gravado num console à venda.</p></div>
     <div>
-      <details open><summary>Ele funciona em outros consoles?</summary><p>Ele foi feito e testado só no XF35H. Não há versão para outros aparelhos.</p></details>
-      <details><summary>Gravar o sistema apaga o cartão?</summary><p>Sim. Gravar a imagem completa apaga tudo o que está no cartão, então copie antes seus jogos e saves. As atualizações pelo cartão não exigem regravar.</p></details>
+      <details open><summary>Ele funciona em outros consoles?</summary><p>Não. Ele foi feito só para o XF35H, e não há versão para outros aparelhos.</p></details>
+      <details><summary>Gravar o sistema apaga o cartão?</summary><p>Sim. Gravar a imagem completa apaga tudo o que está no cartão, então copie antes seus jogos e saves. Depois de instalado, as atualizações não exigem regravar: elas vêm pela internet, em Configurações, Sistema, Atualizar o Arch Mag.</p></details>
       <details><summary>Os jogos vêm junto?</summary><p>Não, a pasta de jogos vem vazia. Você coloca no cartão os jogos que tem direito de usar, ou os gratuitos liberados pelos autores. Alguns sistemas também pedem uma BIOS, que não vem junto.</p></details>
     </div>
   </div>
 </section>
 </main>
 <footer class="band" style="padding-block:40px">
-  <div class="foot"><b><img class="lg" src="img/logo-claro.png" alt="Arch Mag 3" width="520" height="52"></b><a href="#recursos">Recursos</a><a href="#atalhos">Atalhos</a><a href="#sobre">Sobre</a><a href="#baixar">Baixar</a></div>
+  <div class="foot"><b><img class="lg" src="img/logo-claro.png" alt="Arch Mag 3" width="520" height="52"></b><a href="#recursos">Recursos</a><a href="#atalhos">Atalhos</a><a href="#sobre">Sobre</a><a href="#baixar">Baixar</a><a href="termos.html">Termos de uso</a></div>
   <p>Criado por magmaster, do canal <a href="https://www.youtube.com/@magnatasn">Magnata SN</a>. Projeto independente, sem ligação com o Arch Linux, o Debian, o Arch R, a Microsoft, a Sony ou o fabricante do XF35H. As marcas citadas pertencem aos seus donos.</p>
 </footer>
 <script src="app.js"></script>
