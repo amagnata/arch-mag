@@ -1,15 +1,19 @@
 {
- "version": "3.3.14",
- "date": "2026-12-28",
- "file": "archmag-3.3.14.tar.gz",
- "size": 23851626,
- "sha256": "e21fdc043d91f324e59367e498dac54faa6fcde2c6a0c4edf407453fa75e098c",
+ "version": "3.3.16",
+ "date": "2026-12-29",
+ "file": "archmag-3.3.16.tar.gz",
+ "size": 51586614,
+ "sha256": "15b3f659d4baf08749ccbf1c3ab4e8156b8713aa48354fcffe30b068482b3af2",
  "notes": {
   "pt": [
-   "Sortear jogo na aba Sistema"
+   "Fliperama 3D na aba Sistema",
+   "O menu pode abrir no Fliperama",
+   "Celular antigo: emulador já instalado"
   ],
   "en": [
-   "Pick a random game in the System tab"
+   "3D arcade in the System tab",
+   "The menu can open in the arcade",
+   "Old phone games: emulator built in"
   ]
  }
 }
