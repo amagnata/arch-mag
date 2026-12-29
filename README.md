@@ -4,6 +4,8 @@ Pacotes que o console baixa em Configurações > Sistema > Atualizar o Arch Mag.
 
 Site: https://amagnata.github.io/arch-mag/
 
+**3.3.17:** o relatório de diagnóstico sai completo mesmo se um comando travar. Testado só no console simulado.
+
 **3.3.16:** traz o Fliperama 3D e um emulador de celular antigo. O Fliperama passou no console simulado. O emulador só foi conferido em partes: nenhum jogo de celular foi aberto nele ainda. Nada disso foi testado em um XF35H de verdade. Se algo falhar, use "Desfazer a última" na mesma tela da atualização.
 
 O emulador de celular é o [FreeJ2ME-Plus](https://github.com/TASEmulators/freej2me-plus) (GPL-3.0, com os botões OK e 7 trocados) e usa o [OpenJDK 21 do Debian](https://snapshot.debian.org/package/openjdk-21/) (GPL-2.0 com Classpath Exception).

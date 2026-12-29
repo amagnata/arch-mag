@@ -1,19 +1,15 @@
 {
- "version": "3.3.16",
+ "version": "3.3.17",
  "date": "2026-12-29",
- "file": "archmag-3.3.16.tar.gz",
- "size": 51586614,
- "sha256": "15b3f659d4baf08749ccbf1c3ab4e8156b8713aa48354fcffe30b068482b3af2",
+ "file": "archmag-3.3.17.tar.gz",
+ "size": 51586698,
+ "sha256": "dbbcd30fcdf6e1ca92865a4e60501e178275fc7eb7591eb1d0dae84508927917",
  "notes": {
   "pt": [
-   "Fliperama 3D na aba Sistema",
-   "O menu pode abrir no Fliperama",
-   "Celular antigo: emulador já instalado"
+   "Diagnóstico não para mais no meio"
   ],
   "en": [
-   "3D arcade in the System tab",
-   "The menu can open in the arcade",
-   "Old phone games: emulator built in"
+   "Diagnostic report no longer cut short"
   ]
  }
 }
